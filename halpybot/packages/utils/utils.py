@@ -86,7 +86,9 @@ async def web_get(
     params: Any additional HTTP parameters to send
     timeout: Time in seconds before the server is deemed to have timed out
     """
-    async with AsyncSession(impersonate="chrome") as session:  # TODO: Do we have to pretend...
+    async with AsyncSession(
+        impersonate="chrome"
+    ) as session:  # TODO: Do we have to pretend...
         response = await session.get(
             uri,
             params=params,
